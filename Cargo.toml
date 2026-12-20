@@ -1,0 +1,112 @@
+[package]
+name = "liteshell"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight Windows desktop shell (no WebView)"
+
+[[bin]]
+name = "liteshell"
+path = "src/main.rs"
+
+[[bin]]
+name = "nid_off"
+path = "src/bin_nid_off.rs"
+
+[lib]
+name = "liteshell_tray_hook"
+path = "src/tray_hook.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+egui = "0.32"
+egui_glow = { version = "0.32", default-features = false, features = ["winit"] }
+egui-winit = { version = "0.32", default-features = false, features = ["clipboard"] }
+# Already in through egui-winit's clipboard: Paste in the text fields' right-click menu.
+arboard = { version = "3.3", default-features = false }
+glutin = "0.32"
+glutin-winit = "0.5"
+glow = "0.16"
+image = { version = "0.25", default-features = false, features = ["png", "ico", "jpeg", "bmp"] }
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+winit = "0.30.7"
+# `#[implement]` (COM objects: the desktop's OLE drop target) expands to `windows_core::…`.
+windows-core = "0.61"
+windows = { version = "0.61", features = [
+    "ApplicationModel",
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Control",
+    "Storage_Streams",
+    "UI_Notifications",
+    "UI_Notifications_Management",
+    "Win32_Devices_Bluetooth",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_DeviceQuery",
+    "Win32_Devices_Properties",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Devices_Display",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Printing",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_MediaFoundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_NetManagement",
+    "Win32_NetworkManagement_WNet",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_NetworkManagement_WindowsFirewall",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_Variant",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Kernel",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Services",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_UpdateAgent",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+lto = true
+# Line tables in the .pdb only (the exe does not change): crash backtraces with files and lines.
+debug = "line-tables-only"
+codegen-units = 1
+opt-level = 3
+
+[build-dependencies]
+embed-resource = "3.0.12"
+
